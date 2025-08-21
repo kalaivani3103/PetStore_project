@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration monitorInterval="60">
+    <Properties>
+        <Property name="log-path">/logs/springBoot/PetStoreApplication</Property>
+        <Property name="log-path_back">/logs/springBoot/PetStoreApplication</Property>
+        <property name="pattern">%d{yyyy-MMM-dd HH:mm:ss} [%t] %-5level %-50c{1.} - %msg%n</property>
+    </Properties>
+    <Appenders>
+        <!--ALL API INFO-->
+        <Console name="Console-Appender" target="SYSTEM_OUT">
+            <PatternLayout pattern="${pattern}"/>
+        </Console>
+        <RollingFile name="Api-File-Appender"
+                     fileName="${log-path}/petStore_log.log"
+                     filePattern="${log-path_back}/petStore_log.log_-%i.log" >
+            <PatternLayout pattern="${pattern}"/>
+            <Policies>
+                <!-- <TimeBasedTriggeringPolicy />--> <!-- Rotated everyday -->
+                <SizeBasedTriggeringPolicy size="25 MB" /> <!-- Or every 10 MB -->
+            </Policies>
+            <DefaultRolloverStrategy max="100"/>
+        </RollingFile>
+    </Appenders>
+
+    <Loggers>
+        <!--ALL API INFO-->
+        <Logger name="com.sample" level="info" additivity="false">
+            <AppenderRef ref="Api-File-Appender"/>
+            <AppenderRef ref="Console-Appender"/>
+        </Logger>
+        <Root level="info">
+            <AppenderRef ref="Console-Appender" />
+            <AppenderRef ref="Api-File-Appender" />
+        </Root>
+    </Loggers>
+</Configuration>
